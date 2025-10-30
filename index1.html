@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran Circles</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; color:#222; }
+  .container { max-width:900px; margin:0 auto; padding:20px; }
+  .logo { text-align:center; font-size:32px; font-weight:bold; margin:20px auto; background-color:#25D366; color:#fff; padding:15px 40px; border-radius:10px; display:inline-block; }
+  .tabs { display:flex; border-bottom:2px solid #ccc; margin-bottom:20px; justify-content:center; }
+  .tab-btn { background:none; border:none; padding:10px 20px; cursor:pointer; font-size:16px; border-bottom:2px solid transparent; }
+  .tab-btn.active { border-bottom:2px solid #007BFF !important; color:#007BFF !important; font-weight:bold !important; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  h2, h3 { text-align:center; }
+  .feature-box { border:1px solid #ccc; border-radius:10px; padding:20px; flex:1 1 150px; text-align:center; }
+  .scroll-container { overflow:hidden; width:100%; position:relative; margin-bottom:30px; }
+  .scroll-track { display:flex; gap:10px; width:max-content; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Logo -->
+  <div class="logo">QURAN CIRCLES</div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="howitworks">How it Works</button>
+    <button class="tab-btn" data-tab="faqs">FAQs</button>
+  </div>
+
+  <!-- Overview Tab -->
+  <div id="overview" class="tab-content active">
+    <h2>Welcome to Quran Circles</h2>
+    <p style="text-align:center; max-width:700px; margin:auto; line-height:1.6;">
+      Quran Circles is a WhatsApp-based interactive system to help you read and understand the Quran daily. 
+      Join a Circle, track your reading, and engage with friends in a structured, motivating, and fun way.
+    </p>
+
+    <div style="display:flex; gap:20px; margin:20px 0; flex-wrap:wrap; justify-content:center;">
+      <div class="feature-box"><div style="font-size:40px;">📖</div><p>Daily Ayat</p></div>
+      <div class="feature-box"><div style="font-size:40px;">🤝</div><p>Community</p></div>
+      <div class="feature-box"><div style="font-size:40px;">📈</div><p>Progress Tracking</p></div>
+      <div class="feature-box"><div style="font-size:40px;">🏆</div><p>Points & Rewards</p></div>
+    </div>
+
+    <div class="scroll-container">
+      <div class="scroll-track">
+        <img src="circle_step1.png" alt="Step 1" style="width:300px; flex-shrink:0; border-radius:10px;">
+        <img src="circle_step2.png" alt="Step 2" style="width:300px; flex-shrink:0; border-radius:10px;">
+        <img src="circle_step3.png" alt="Step 3" style="width:300px; flex-shrink:0; border-radius:10px;">
+      </div>
+    </div>
+
+    <script>
+      const track = document.querySelector('.scroll-track');
+      let scrollAmount = 0;
+      const scrollSpeed = 1;
+      track.innerHTML += track.innerHTML;
+      function autoScroll() {
+        scrollAmount += scrollSpeed;
+        if (scrollAmount >= track.scrollWidth / 2) scrollAmount = 0;
+        track.style.transform = `translateX(-${scrollAmount}px)`;
+        requestAnimationFrame(autoScroll);
+      }
+      autoScroll();
+    </script>
+
+  </div>
+
+  <!-- How it Works Tab -->
+  <div id="howitworks" class="tab-content">
+    <h2>How Quran Circles Work</h2>
+    <p style="text-align:center; max-width:700px; margin:auto; line-height:1.6;">
+      1. Register your phone number to join a Circle.<br>
+      2. Each day, receive one ayat to read on WhatsApp.<br>
+      3. Submit your reading to earn points.<br>
+      4. Track progress with your Circle and stay motivated.<br>
+      5. Engage with friends and compete in friendly challenges.
+    </p>
+
+    <div style="text-align:center; margin:30px 0;">
+      <iframe src="https://www.youtube.com/embed/RE8NNn5GM3M" title="Quran Circle Demo" frameborder="0" allowfullscreen style="width:100%; height:400px;"></iframe>
+    </div>
+  </div>
+
+  <!-- FAQs Tab -->
+  <div id="faqs" class="tab-content">
+    <h2>Frequently Asked Questions</h2>
+    <ul style="max-width:700px; margin:auto; line-height:1.6;">
+      <li><strong>Q:</strong> What is a Quran Circle?<br>
+          <strong>A:</strong> A Circle is a small group of people reading and tracking Quran progress together via WhatsApp.</li>
+      <hr>
+      <li><strong>Q:</strong> How do I join?<br>
+          <strong>A:</strong> Send 'Hi' to our WhatsApp number and you will be added to a Circle.</li>
+      <hr>
+      <li><strong>Q:</strong> Do I need a paid subscription?<br>
+          <strong>A:</strong> No, basic participation is free. Premium features are optional.</li>
+      <hr>
+      <li><strong>Q:</strong> How is progress tracked?<br>
+          <strong>A:</strong> Every submitted ayat is recorded in your Circle dashboard and points are awarded.</li>
+      <hr>
+      <li><strong>Q:</strong> Can I join multiple Circles?<br>
+          <strong>A:</strong> Premium users can join multiple Circles; free users are limited to one.</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; font-size:10px; margin-top:20px;">&copy; 2025 Quran Circles. All rights reserved.</div>
+</div>
+
+<script>
+  // ----- Tabs -----
+  const buttons = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      contents.forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>
